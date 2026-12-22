@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>body{font-family:Arial;padding:15px;margin:0;background:#f0f0f0}
+.top{background:#1a5c2a;color:white;padding:15px;border-radius:12px;text-align:center}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 5px #ccc}
+button{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.ev{background:#e8f5e9;padding:10px;border-radius:8px;margin:5px 0;border-left:4px solid green}
+</style></head><body>
+<div class="top"><div style="font-weight:bold;font-size:18px">🇹🇿 EVIDENCE CHAIN</div><div id="welcome">Karibu</div><button onclick="toka()" style="background:red;color:white;padding:8px;margin-top:8px">TOKA / LOGOUT</button></div>
+<div class="card"><h3>➕ Ongeza Ushahidi Mpya</h3>
+<label>Aina ya Ushahidi</label><select id="aina"><option>Simu</option><option>Laptop</option><option>Dokumenti</option><option>Silaha</option><option>Dawa</option><option>Video</option><option>Picha</option><option>Mengine</option></select>
+<label>Maelezo</label><textarea id="maelezo" placeholder="Eleza ushahidi..."></textarea>
+<label>Mahali Ulipopatikana</label><input id="mahali" placeholder="Mahali">
+<label>Jina la Mshukiwa</label><input id="mshukiwa" placeholder="Jina la mshukiwa">
+<button onclick="ongeza()" style="background:green;color:white">HIFADHI USHAHIDI</button><p id="msg" style="text-align:center;font-weight:bold"></p></div>
+<div class="card"><h3>📋 Orodha ya Ushahidi</h3><div id="orodha">Inapakia...</div></div>
+<script>
+const firebaseConfig = {apiKey:"AIzaSyADK2W3FU2z9V2MoU_RTCXfnaTNEwuNDmM",authDomain:"chain-of-custody-tz.firebaseapp.com",databaseURL:"https://chain-of-custody-tz-default-rtdb.firebaseio.com",projectId:"chain-of-custody-tz",storageBucket:"chain-of-custody-tz.firebasestorage.app",messagingSenderId:"657308104781",appId:"1:657308104781:web:64a7b8d0z24d1447eac0404"};
+firebase.initializeApp(firebaseConfig);var db=firebase.database();
+var user=
