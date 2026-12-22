@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>body{font-family:Arial;padding:15px;margin:0;color:white;background-image:url('https://flagcdn.com/w1280/tz.png');background-size:cover;background-attachment:fixed}
+.box{background:rgba(255,255,255,0.9);color:black;padding:20px;border-radius:15px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
+</style></head><body>
+<h2 style="text-align:center;background:rgba(0,0,0,0.55);padding:10px;border-radius:12px">📝 JISAJILI / REGISTER</h2>
+<div class="box">
+<label>Jina Kamili</label><input id="jina" placeholder="Jina Kamili">
+<label>Username</label><input id="u" placeholder="Username">
+<label>PIN (Namba 4)</label><input type="password" id="p" placeholder="PIN">
+<label>Cheo</label><select id="cheo"><option>Police</option><option>Investigator</option><option>Prosecutor</option><option>Judge</option><option>Other</option></select>
+<label>Kitengo / Kituo</label><input id="kituo" placeholder="Kituo">
+<label>Namba ya Simu</label><input id="simu" placeholder="07XX XXX XXX">
+<button onclick="jisajili()" style="background:green;color:white">JISAJILI</button>
+<p id="msg" style="text-align:center;font-weight:bold"></p>
+<p style="text-align:center">Una Account? <a href="index.html" style="color:green;font-weight:bold">INGIA HAPA</a></p>
+</div>
+<script>
+const firebaseConfig = {apiKey:"AIzaSyADK2W3FU2z9V2MoU_RTCXfnaTNEwuNDmM",authDomain:"chain-of-custody-tz.firebaseapp.com",databaseURL:"https://chain-of-custody-tz-default-rtdb.firebaseio.com",projectId:"chain-of-custody-tz",storageBucket:"chain-of-custody-tz.firebasestorage.app",messagingSenderId:"657308104781",appId:"1:657308104781:web:64a7b8d0z24d1447eac0404"};
+firebase.initializeApp(firebaseConfig);var db=firebase.database();
+function jisajili(){var u=document.getElementById('u').value;var p=document.getElementById('p').value;var j=document.getElementById('jina').value;var c=document.getElementById('cheo').value;var k=document.getElementById('kituo').value;var s=document.getElementById('simu').value;var m=document.getElementById('msg');
+if(!u||!p||!j){m.innerHTML="❌ Jaza zote!";m.style.color="red";return;}
+db.ref('users/'+u).set({jina:j,pin:p,cheo:c,kituo:k,simu:s}).then(function(){m.innerHTML="✅ Umefanikiwa! Sasa Ingia.";m.style.color="green";setTimeout(function(){window.location.href='index.html'},1500);});}
+</script></body></html>
