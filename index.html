@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>body{font-family:Arial;padding:15px;margin:0;color:white;background-image:url('https://flagcdn.com/w1280/tz.png');background-size:cover;background-attachment:fixed;background-position:center}
+.box{background:rgba(255,255,255,0.88);color:black;padding:20px;border-radius:15px;position:relative;z-index:1}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;opacity:0.12;z-index:0;pointer-events:none}
+</style></head><body>
+<img class="watermark" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Coat_of_arms_of_Tanzania.svg/400px-Coat_of_arms_of_Tanzania.png">
+<div style="text-align:center;background:rgba(0,0,0,0.55);padding:12px;border-radius:12px;border:2px solid #ffcc00;position:relative;z-index:1"><div style="font-weight:bold;font-size:19px">JAMHURI YA MUUNGANO WA TANZANIA</div><div>Uhuru na Umoja</div></div>
+<h2 style="text-align:center;background:rgba(0,0,0,0.55);padding:10px;border-radius:12px;position:relative;z-index:1">🔗 EVIDENCE CHAIN<br><span style="font-size:15px">MLOLONGO WA USHAHIDI</span></h2>
+<div class="box"><h3 style="text-align:center">🔐 LOG IN / INGIA</h3>
+<label>Username</label><input id="u" placeholder="Username">
+<label>PIN</label><input type="password" id="p" placeholder="PIN">
+<button onclick="ingia()" style="background:green;color:white">INGIA / LOGIN</button>
+<p id="msg" style="text-align:center;font-weight:bold"></p>
+<p style="text-align:center">Sina Account? <a href="register.html" style="color:green;font-weight:bold">JISAJILI HAPA</a></p></div>
+<script>
+const firebaseConfig = {apiKey:"AIzaSyADK2W3FU2z9V2MoU_RTCXfnaTNEwuNDmM",authDomain:"chain-of-custody-tz.firebaseapp.com",databaseURL:"https://chain-of-custody-tz-default-rtdb.firebaseio.com",projectId:"chain-of-custody-tz",storageBucket:"chain-of-custody-tz.firebasestorage.app",messagingSenderId:"657308104781",appId:"1:657308104781:web:64a7b8d0z24d1447eac0404"};
+firebase.initializeApp(firebaseConfig);var db=firebase.database();
+function ingia(){var u=document.getElementById('u').value;var p=document.getElementById('p').value;var msg=document.getElementById('msg');
+if(u=="admin"&&p=="1234"){localStorage.setItem("user",u);window.location.href='dashboard.html';return;}
+db.ref('users/'+u).once('value').then(function(s){var d=s.val();if(d&&d.pin==p){localStorage.setItem("user",u);localStorage.setItem("userName",d.jina);window.location.href='dashboard.html';}else{msg.innerHTML="❌ Wrong Username / PIN!";msg.style.color="red";}});}
+</script></body></html>
